@@ -483,15 +483,26 @@ function WhatsAppButton({
 
   async function open() {
     if (!userId) return onNeedAccess();
+    // Open a blank tab during the click gesture so mobile browsers don't block
+    // WhatsApp after the server request finishes asynchronously.
+    const whatsappTab = window.open("about:blank", "_blank");
+    if (whatsappTab) whatsappTab.opener = null;
     setBusy(true);
     try {
       const res = await getLink({ data: { offerId } });
       if (!res?.link) {
+        whatsappTab?.close();
         toast("Pemilik tidak menyertakan nomor WhatsApp. Pakai chat di sini dulu ya.");
         return;
       }
-      window.open(res.link, "_blank", "noopener,noreferrer");
+      if (whatsappTab) {
+        whatsappTab.location.href = res.link;
+      } else {
+        // Some mobile browsers block new tabs; still let the buyer continue.
+        window.location.assign(res.link);
+      }
     } catch (e: any) {
+      whatsappTab?.close();
       toast.error(e?.message ?? "Gagal membuka WhatsApp");
     } finally {
       setBusy(false);
