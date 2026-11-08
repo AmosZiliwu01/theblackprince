@@ -486,6 +486,7 @@ function WhatsAppButton({
     // Open a blank tab during the click gesture so mobile browsers don't block
     // WhatsApp after the server request finishes asynchronously.
     const whatsappTab = window.open("about:blank", "_blank");
+    if (whatsappTab) whatsappTab.opener = null;
     setBusy(true);
     try {
       const res = await getLink({ data: { offerId } });
