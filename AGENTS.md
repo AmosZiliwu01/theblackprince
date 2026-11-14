@@ -15,3 +15,4 @@ Trade WhatsApp numbers live in an owner-only contact table, never on publicly re
 Trade access uses a reusable in-page identity dialog backed by persistent auth; why: making offers and chatting should not detour through a separate login page.
 Trade source synchronization is admin-only and manually triggered; why: importing third-party data with privileged access must not be callable by visitors.
 Homepage payment methods and store CTA content live in website settings; why: the admin can enable optional payment information and edit copy without deploying code.
+Normalize WhatsApp contacts through one shared E.164 helper; why: Indonesian and Malaysian local formats must work consistently across trade and store links.

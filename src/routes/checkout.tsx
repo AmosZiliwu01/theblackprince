@@ -8,6 +8,7 @@ import { useCart } from "@/lib/cart-context";
 import { revalidateCart } from "@/lib/cart-validate";
 import { websiteSettingsQO } from "@/lib/site-queries";
 import { formatDualPrice } from "@/lib/currency";
+import { normalizeWhatsAppNumber } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -57,7 +58,7 @@ function CheckoutPage() {
         return;
       }
 
-      const wa = (settings?.whatsapp_number || "").replace(/\D/g, "");
+      const wa = normalizeWhatsAppNumber(settings?.whatsapp_number)?.replace(/\D/g, "") ?? "";
       if (!wa) {
         toast.error("Nomor WhatsApp admin belum diset.");
         return;

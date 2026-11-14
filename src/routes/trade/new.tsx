@@ -13,6 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuthUser } from "@/hooks/use-auth";
 import { formatValue, rowKey, variantValue, VARIANT_LABEL, type TradeItem, type TradeVariant } from "@/lib/trade";
 import type { DraftRow } from "@/lib/trade-offers";
+import { normalizeWhatsAppNumber } from "@/lib/whatsapp";
 
 const sb = supabase as any;
 
@@ -66,8 +67,8 @@ function NewTradePage() {
   async function submit() {
     if (!user) return;
     if (give.length === 0 || want.length === 0) return toast.error("Isi minimal 1 item di kedua sisi");
-    const contactNumber = waNumber.replace(/\D/g, "");
-    if (waNumber && !/^\+?[1-9][0-9]{7,14}$/.test(waNumber.trim())) return toast.error("Periksa nomor WhatsApp, gunakan format +628…");
+    const contactNumber = normalizeWhatsAppNumber(waNumber);
+    if (waNumber.trim() && !contactNumber) return toast.error("Periksa nomor WhatsApp Indonesia atau Malaysia.");
 
     setSaving(true);
     try {
@@ -111,7 +112,7 @@ function NewTradePage() {
       const { error: e2 } = await sb.from("trade_offer_items").insert(rows);
       if (e2) throw e2;
       if (contactNumber) {
-        const { error: contactError } = await sb.from("trade_offer_contacts").insert({ offer_id: offer.id, owner_id: user.id, whatsapp_number: `+${contactNumber}` });
+        const { error: contactError } = await sb.from("trade_offer_contacts").insert({ offer_id: offer.id, owner_id: user.id, whatsapp_number: contactNumber });
         if (contactError) throw contactError;
       }
 
@@ -159,7 +160,7 @@ function NewTradePage() {
         </div>
 
         <label className="mt-4 block text-sm font-semibold" htmlFor="trade-wa">WhatsApp kamu <span className="font-normal text-muted-foreground">(opsional, tidak ditampilkan ke publik)</span></label>
-        <input id="trade-wa" type="tel" inputMode="tel" value={waNumber} onChange={(e) => setWaNumber(e.target.value)} placeholder="+628…" className="mt-1 w-full rounded-md border border-border bg-card px-3 py-2 text-sm" />
+        <input id="trade-wa" type="tel" inputMode="tel" value={waNumber} onChange={(e) => setWaNumber(e.target.value)} placeholder="08…, +62…, 01…, +60…" className="mt-1 w-full rounded-md border border-border bg-card px-3 py-2 text-sm" />
         <Button
           onClick={submit}
           disabled={saving}

@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_authenticated/admin/website")({
         { key: "logo_url", label: "Logo", type: "image" },
         { key: "store_cta_title", label: "Tombol Toko — Judul", type: "text", placeholder: "Beli di The Black Prince Store" },
         { key: "store_cta_description", label: "Tombol Toko — Deskripsi", type: "text", placeholder: "Buah, akun, dan jasa joki" },
-        { key: "whatsapp_number", label: "Nomor WhatsApp (628xxx)", type: "text", placeholder: "6281234567890" },
+        { key: "whatsapp_number", label: "Nomor WhatsApp Admin (Indonesia / Malaysia)", type: "text", placeholder: "08…, +62…, 01…, +60…" },
         { key: "whatsapp_greeting", label: "Template Sapaan WhatsApp", type: "textarea", placeholder: "Halo admin, saya mau order:" },
         { key: "payment_enabled", label: "Tampilkan Info Pembayaran di Halaman Utama", type: "boolean" },
         { key: "payment_qris_url", label: "Gambar QRIS (opsional)", type: "image" },

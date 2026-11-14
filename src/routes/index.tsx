@@ -5,6 +5,7 @@ import { ArrowUpRight, ChevronDown, Crown, ShoppingBag, MessageCircle, Heart, Us
 import { communityQO, websiteSettingsQO, linkGroupsQO } from "@/lib/site-queries";
 import { PromoToast } from "@/components/site/promo-toast";
 import { Button } from "@/components/ui/button";
+import { normalizeWhatsAppNumber } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -44,7 +45,7 @@ function LinksHome() {
     ...links.map((link: any) => link.link_group || "Lainnya"),
   ])].filter((g) => !inactive.has(g));
   const siteName = settings?.site_name || "The Black Prince";
-  const waNumber = String(settings?.whatsapp_number ?? "").replace(/\D/g, "");
+  const waNumber = normalizeWhatsAppNumber(settings?.whatsapp_number)?.replace(/\D/g, "") ?? "";
 
   return (
     <main className="min-h-screen bg-background px-4 pb-12 pt-10 text-foreground sm:pt-16">

@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { normalizeWhatsAppNumber } from "@/lib/whatsapp";
 
 type NotifyInput = {
   /** Penerima notifikasi. */
@@ -85,7 +86,7 @@ export const getTradeWhatsAppLink = createServerFn({ method: "POST" })
       .maybeSingle();
     if (contactError) throw new Error(contactError.message);
 
-    const digits = String(contact?.whatsapp_number ?? "").replace(/\D/g, "");
+    const digits = normalizeWhatsAppNumber(contact?.whatsapp_number)?.replace(/\D/g, "") ?? "";
     if (digits.length < 8) return { link: null as string | null };
 
     const text = `Halo, saya tertarik dengan trade "${offer.title}" di The Black Prince.`;
