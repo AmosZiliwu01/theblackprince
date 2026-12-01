@@ -203,7 +203,7 @@ export const profileQO = (id: string | undefined) =>
     enabled: !!id,
     queryKey: ["profile", id ?? "none"],
     queryFn: async (): Promise<Profile | null> => {
-      const { data, error } = await sb.from("profiles").select("id, display_name, avatar_url").eq("id", id).maybeSingle();
+      const { data, error } = await sb.from("profiles_public").select("id, display_name, avatar_url").eq("id", id).maybeSingle();
       if (error) throw error;
       return (data ?? null) as Profile | null;
     },
