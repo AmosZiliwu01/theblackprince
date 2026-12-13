@@ -10,3 +10,6 @@
 - [x] Buah otomatis dari daftar gambar Trade (56 item ditambahkan, nonaktif & stok 0).
 - [x] Tombol "aktifkan semua" di admin buah.
 - [x] Notifikasi lonceng untuk chat Trade.
+- [ ] Giveaway: atur syarat, foto opsional, jadwal pendaftaran, dan tanggal mulai; tampilkan giveaway aktif di landing page.
+- [ ] Pendaftaran giveaway memakai login yang ada, mengumpulkan username Roblox/TikTok dan nomor HP, dengan satu entri per akun per giveaway.
+- [ ] Tampilkan publik hanya username Roblox; sediakan admin akses kontak privat dan tombol salin seluruh username; uji aturan akses dan pendaftaran.
