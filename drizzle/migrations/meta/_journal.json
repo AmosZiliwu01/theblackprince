@@ -8,6 +8,13 @@
       "when": 1796105651288,
       "tag": "0000_tighten_public_profile_and_storage_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797394670551,
+      "tag": "0001_giveaway_public_registration",
+      "breakpoints": true
     }
   ]
 }

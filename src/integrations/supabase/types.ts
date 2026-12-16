@@ -32,6 +32,7 @@ export type Database = {
           thumbnail_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           created_at?: string
@@ -78,6 +79,7 @@ export type Database = {
           system_prompt: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           custom_instructions?: string
           forbidden_words?: string
@@ -106,6 +108,7 @@ export type Database = {
           message: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -135,6 +138,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -169,6 +173,7 @@ export type Database = {
           role: string
           session_key: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -193,6 +198,7 @@ export type Database = {
           updated_at: string
           user_label: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -223,6 +229,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -261,6 +268,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -290,6 +298,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           created_at?: string
@@ -316,6 +325,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -350,6 +360,7 @@ export type Database = {
           thumbnail_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           category?: string | null
@@ -386,27 +397,75 @@ export type Database = {
         }
         Relationships: []
       }
+      giveaway_entries: {
+        Row: {
+          created_at: string
+          giveaway_id: string
+          id: string
+          phone_number: string
+          roblox_username: string
+          roblox_username_key: string
+          tiktok_username: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          giveaway_id: string
+          id?: string
+          phone_number: string
+          roblox_username: string
+          roblox_username_key: string
+          tiktok_username: string
+        }
+        Update: {
+          created_at?: string
+          giveaway_id?: string
+          id?: string
+          phone_number?: string
+          roblox_username?: string
+          roblox_username_key?: string
+          tiktok_username?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "giveaway_entries_giveaway_id_fkey"
+            columns: ["giveaway_id"]
+            isOneToOne: false
+            referencedRelation: "giveaways"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       giveaways: {
         Row: {
           active: boolean
           created_at: string
           description: string | null
           ends_at: string | null
+          giveaway_at: string | null
           how_to_join: string | null
           id: string
+          image_url: string | null
           name: string
           prize: string | null
+          registration_starts_at: string | null
+          requirements: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
           description?: string | null
           ends_at?: string | null
+          giveaway_at?: string | null
           how_to_join?: string | null
           id?: string
+          image_url?: string | null
           name: string
           prize?: string | null
+          registration_starts_at?: string | null
+          requirements?: string | null
           updated_at?: string
         }
         Update: {
@@ -414,10 +473,14 @@ export type Database = {
           created_at?: string
           description?: string | null
           ends_at?: string | null
+          giveaway_at?: string | null
           how_to_join?: string | null
           id?: string
+          image_url?: string | null
           name?: string
           prize?: string | null
+          registration_starts_at?: string | null
+          requirements?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -440,6 +503,7 @@ export type Database = {
           thumbnail_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           alt_text?: string | null
@@ -485,6 +549,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -513,6 +578,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_message?: string | null
           id?: number
@@ -544,6 +610,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -574,6 +641,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -609,6 +677,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -656,6 +725,7 @@ export type Database = {
           owner_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           buyer_id: string
           created_at?: string
@@ -702,6 +772,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -750,6 +821,7 @@ export type Database = {
           id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -782,6 +854,7 @@ export type Database = {
           updated_at: string
           whatsapp_number: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           offer_id: string
@@ -819,6 +892,7 @@ export type Database = {
           value: number | null
           variant: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -873,6 +947,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           contact?: string | null
           created_at?: string
@@ -906,6 +981,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -936,6 +1012,7 @@ export type Database = {
           whatsapp_greeting: string | null
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: number
           logo_url?: string | null
@@ -970,12 +1047,30 @@ export type Database = {
       }
     }
     Views: {
+      giveaway_entries_public: {
+        Row: {
+          created_at: string | null
+          giveaway_id: string | null
+          roblox_username: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "giveaway_entries_giveaway_id_fkey"
+            columns: ["giveaway_id"]
+            isOneToOne: false
+            referencedRelation: "giveaways"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles_public: {
         Row: {
           avatar_url: string | null
           display_name: string | null
           id: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           display_name?: string | null
@@ -1000,6 +1095,16 @@ export type Database = {
       insert_chat_message: {
         Args: { p_content: string; p_role: string; p_session_key: string }
         Returns: undefined
+      }
+      register_giveaway_entry: {
+        Args: {
+          p_confirmed_requirements: boolean
+          p_giveaway_id: string
+          p_phone_number: string
+          p_roblox_username: string
+          p_tiktok_username: string
+        }
+        Returns: string
       }
       upsert_chat_session: {
         Args: { p_session_key: string }
